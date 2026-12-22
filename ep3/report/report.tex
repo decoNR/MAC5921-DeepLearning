@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{hyperref}
+
+\title{MAC5921 - Deep Learning — EP3}
+\author{André Nogueira Ribeiro}
+\date{\today}
+\begin{document}
+\maketitle
+
+\section{Código}
+
+Este relatório feito em \LaTeX\ pode ser encontrado em:
+\begin{itemize}
+\item \href{https://github.com/deconr/MAC5921-DeepLearning/tree/main/ep3/report}{https://github.com/deconr/MAC5921-DeepLearning/tree/main/ep3/report}.
+\end{itemize}
+
+\section{Resumo dos EPs}
+Nesta seção, apresentarei um resumo dos EPs anteriores, incluindo parte dos
+aprendizados mais relevantes/interessantes.
+
+\subsection{EP1 — MLP vs. CNN utilizando o dataset \textit{MNIST}}
+No EP1, foi feita uma comparação controlada entre uma MLP e uma CNN para
+classificação de imagens de dígitos,
+obtendo um resultado melhor para a CNN, como esperado. A principal intuição
+sugere que a CNN leva em consideração a adjacência entre os pixels, uma
+característica fundamental dos dados (imagens).
+
+\subsection{EP2 — MLPs vs. RNNs utilizando o dataset \textit{Tiny Shakespeare}}
+No EP2, foi feita uma comparação controlada entre diferentes MLPs (cada uma com
+um tamanho fixo de janela de entrada $k$) e RNNs para a predição do próximo
+token em textos. As RNNs tiveram um resultado melhor e, em concordância com a
+intuição mencionada no resultado do EP1, esse tipo de rede explora a natureza
+sequencial dos dados. Isso é feito por meio da utilização de estados ocultos de
+predições anteriores na predição atual.
+
+
+\section{Tópico Extra: Reinforcement Learning}
+Nesta seção, abordarei o que aprendi sobre Aprendizado por Reforço
+(Reinforcement Learning - RL) fora da aula, um tópico que me chamou a atenção e
+que, apesar de mencionado durante a disciplina, não foi amplamente discutido.
+
+\subsection{Motivação}
+Consumi alguns conteúdos extras na área de RL principalmente porque:
+\begin{itemize}
+  \item Já havia estudado na matéria de graduação ``Inteligência Artificial'' e
+  achei interessante.
+  \item É uma técnica amplamente utilizada, sendo mencionada em muitos dos
+  textos que leio, o que, para mim, indica relevância e impacto em diferentes
+  áreas. Por isso, fui instigado a aprender mais sobre o assunto para
+  conseguir entender melhor textos acadêmicos que incluem esse tema.
+  \item Tenho um amigo próximo que está realizando um mestrado na área, voltado
+  para aplicações de robótica. Ele acabou sendo uma motivação e um meio para
+  eu aprender mais sobre o tema.
+\end{itemize}
+
+
+\subsection{Estudos}
+
+
+
+\end{document}
