@@ -18,19 +18,20 @@
 
 Este relatório feito em \LaTeX\ pode ser encontrado em:
 \begin{itemize}
-\item \href{https://github.com/deconr/MAC5921-DeepLearning/tree/main/ep3/report}{https://github.com/deconr/MAC5921-DeepLearning/tree/main/ep3/report}.
+  \item \href{https://github.com/deconr/MAC5921-DeepLearning/tree/main/ep3/report}{https://github.com/deconr/MAC5921-DeepLearning/tree/main/ep3/report}.
 \end{itemize}
 
 \section{Resumo dos EPs}
+
 Nesta seção, apresentarei um resumo dos EPs anteriores, incluindo parte dos
 aprendizados mais relevantes/interessantes.
 
 \subsection{EP1 — MLP vs. CNN utilizando o dataset \textit{MNIST}}
+
 No EP1, foi feita uma comparação controlada entre uma MLP e uma CNN para
-classificação de imagens de dígitos,
-obtendo um resultado melhor para a CNN, como esperado. A principal intuição
-sugere que a CNN leva em consideração a adjacência entre os pixels, uma
-característica fundamental dos dados (imagens).
+classificação de imagens de dígitos, obtendo um resultado melhor para a CNN,
+como esperado. A principal intuição sugere que a CNN leva em consideração a
+adjacência entre os pixels, uma característica fundamental dos dados (imagens).
 
 Alguns pontos interessantes aprendidos:
 \begin{itemize}
@@ -39,28 +40,32 @@ Alguns pontos interessantes aprendidos:
   corresponde à mesma capacidade de representar e aprender a função alvo do
   problema que queremos modelar. Apesar do número de parâmetros comparável, a
   função aprendida pela CNN é mais próxima da função real que queremos estimar.
-  Fica claro que características da arquitetura influenciam
-  diretamente no grupo de funções que a rede consegue aproximar e generalizar
-  bem.
+  Fica claro que características da arquitetura influenciam diretamente no grupo
+  de funções que a rede consegue aproximar e generalizar bem.
+
   \item Por mais que a modelagem da CNN seja pensada para lidar com translações,
-  percebe-se que a arquitetura por si só não
-  garante invariância à translação. Sem um treinamento que inclua exemplos
-  transladados, o resultado degrada significativamente para esses casos.
+  percebe-se que a arquitetura por si só não garante invariância à translação.
+  Sem um treinamento que inclua exemplos transladados, o resultado degrada
+  significativamente para esses casos.
+
   \item A CNN, apesar de conter um número comparável de parâmetros, apresenta
   uma diferença em relação ao número de operações: enquanto no MLP um parâmetro
-  é multiplicado apenas uma vez por input (apenas um dos valores do vetor), na
-  CNN um mesmo parâmetro é multiplicado por todos os pixels em que aquela parte
-  do filtro convolucional passa. Dito isso, a CNN faz mais multiplicações para
-  um mesmo número de parâmetros.
-  \item Repetindo o que foi colocado no relatório do EP1, pela
-  primeira vez entendi o motivo das métricas (acurácia e loss) terem valores
+  é multiplicado apenas uma vez por \textit{input} (apenas um dos valores do
+  vetor), na CNN um mesmo parâmetro é multiplicado por todos os pixels em que
+  aquela parte do filtro convolucional passa. Dito isso, a CNN faz mais
+  multiplicações para um mesmo número de parâmetros.
+
+  \item Repetindo o que foi colocado no relatório do EP1, pela primeira vez
+  entendi o motivo das métricas (acurácia e \textit{loss}) terem valores
   melhores na primeira validação do que nos dados de treino. Isso ocorre pois a
   medição para validação acontece com os pesos da rede no final da época,
   enquanto a métrica para os dados de treinamento é uma média de todos os
-  resultados ao longo da época considerando os pesos atuais de cada batch.
+  resultados ao longo da época considerando os pesos atuais de cada
+  \textit{batch}.
 \end{itemize}
 
 \subsection{EP2 — MLPs vs. RNNs utilizando o dataset \textit{Tiny Shakespeare}}
+
 No EP2, foi feita uma comparação controlada entre diferentes MLPs (cada uma com
 um tamanho fixo de janela de entrada $k$) e RNNs para a predição do próximo
 token em textos. As RNNs tiveram um resultado melhor e, em concordância com a
@@ -73,56 +78,62 @@ Alguns pontos interessantes aprendidos:
   \item Considerando MLPs, aumentar a janela $k$ de tokens utilizados para
   prever o próximo token não ajudou indefinidamente, dado que isso significou um
   consumo de parâmetros maior na primeira camada. O que poderia ser uma vantagem
-  representou um tradeoff que nem sempre foi benéfico. As RNNs, por outro lado,
-  utilizam o compartilhamento de pesos e estado oculto para lidar
+  representou um \textit{trade-off} que nem sempre foi benéfico. As RNNs, por
+  outro lado, utilizam o compartilhamento de pesos e estado oculto para lidar
   com contextos maiores em vez de ``gastar'' mais parâmetros na entrada.
+
   \item Embora o número de operações por caractere previsto seja da mesma ordem
   de grandeza entre RNNs e MLPs com número comparável de parâmetros, as RNNs
   tendem a ser mais lentas no treinamento devido à dependência sequencial entre
   os passos, o que impede a paralelização ao longo da sequência na GPU.
+
   \item Foi interessante entender que, intuitivamente, as RNNs de modo geral
   utilizam estados ocultos passados na previsão atual e que as evoluções das
-  RNNs (como GRU e LSTM) adicionam parâmetros para aprender o
-  quanto manter ou esquecer da memória acumulada e o quanto incorporar da
-  entrada atual a cada passo. Quando fiz o EP, assisti ao vídeo
+  RNNs (como GRU e LSTM) adicionam parâmetros para aprender o quanto manter ou
+  esquecer da memória acumulada e o quanto incorporar da entrada atual a cada
+  passo. Quando fiz o EP, assisti ao vídeo
   \url{https://www.youtube.com/watch?v=YCzL96nL7j0}, que achei muito bom.
+
   \item Nesse EP ficou clara a importância e a dificuldade em fazer comparações
   justas (o que foi explicado no relatório). Isso me pareceu uma das grandes
   questões em estudos científicos da área, que querem mostrar melhorias mas nem
   sempre a comparação é obviamente justa. Foi interessante entender esse
   processo e que sempre haverá decisões envolvidas.
+
   \item Nesse EP, estudando mais sobre RNNs e revendo o conteúdo, foi muito
   interessante entender como os problemas de \textit{vanishing gradient} e
   \textit{exploding gradient} guiaram a evolução dessas arquiteturas: os
   \textit{gates} de LSTMs e GRUs atacam principalmente o \textit{vanishing
   gradient}, enquanto o \textit{exploding gradient} costuma ser controlado na
   prática com técnicas como o \textit{gradient clipping} (que foi utilizado
-  nesse ep).
+  nesse EP).
 \end{itemize}
 
-
 \section{Tópico Extra: Reinforcement Learning}
+
 Nesta seção, abordarei o que aprendi sobre Aprendizado por Reforço
-(Reinforcement Learning - RL) fora da aula, um tópico que me chamou a atenção e
-que, apesar de mencionado durante a disciplina, não foi amplamente discutido.
+(\textit{Reinforcement Learning} -- RL) fora da aula, um tópico que me chamou a
+atenção e que, apesar de mencionado durante a disciplina, não foi amplamente
+discutido.
 
 \subsection{Motivação}
+
 Consumi alguns conteúdos extras na área de RL principalmente porque:
 \begin{itemize}
   \item Já havia estudado na matéria de graduação ``Inteligência Artificial'' e
   achei interessante.
+
   \item É uma técnica amplamente utilizada, sendo mencionada em muitos dos
   textos que leio, o que, para mim, indica relevância e impacto em diferentes
-  áreas. Por isso, fui instigado a aprender mais sobre o assunto para
-  conseguir entender melhor textos acadêmicos que incluem esse tema.
-  \item Tenho um amigo próximo que está realizando um mestrado na área, voltado
-  para aplicações de robótica. Ele acabou sendo uma motivação e um meio para
-  eu aprender mais sobre o tema.
-\end{itemize}
+  áreas. Por isso, fui instigado a aprender mais sobre o assunto para conseguir
+  entender melhor textos acadêmicos que incluem esse tema.
 
+  \item Tenho um amigo próximo que está realizando um mestrado na área, voltado
+  para aplicações de robótica. Ele acabou sendo uma motivação e um meio para eu
+  aprender mais sobre o tema.
+\end{itemize}
 
 \subsection{Estudos}
 
-
-
 \end{document}
+
