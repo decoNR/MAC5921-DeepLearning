@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Debian) (preloaded format=pdflatex 2026.9.30)  22 DEC 2026 19:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Debian) (preloaded format=pdflatex 2026.9.30)  23 DEC 2026 05:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -336,45 +336,41 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <6> on input line 19.
  [1
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2] (./report.aux)
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2] [3] (./report.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-06-18>
  ***********
-
-
-Package rerunfilecheck Warning: File `report.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `report.out':
-(rerunfilecheck)             Before: E93361CA8EF2EAFCA4648E5EDB89CC2E;1321
-(rerunfilecheck)             After:  5BAF6C2F49138271BAFFE52EDDF487EF;1306.
+Package rerunfilecheck Info: File `report.out' has not changed.
+(rerunfilecheck)             Checksum: 5BAF6C2F49138271BAFFE52EDDF487EF;1306.
  ) 
 Here is how much of TeX's memory you used:
- 9381 strings out of 469158
- 144610 string characters out of 5460577
- 570962 words of memory out of 5000000
- 38289 multiletter control sequences out of 15000+600000
- 636884 words of font info for 58 fonts, out of 8000000 for 9000
+ 9387 strings out of 469158
+ 144675 string characters out of 5460577
+ 572962 words of memory out of 5000000
+ 38292 multiletter control sequences out of 15000+600000
+ 637887 words of font info for 60 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 74i,5n,79p,428b,509s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,5n,79p,418b,510s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </usr/local/google/home/andrenribeiro/.texlive2026/texmf-var/fonts/pk/ljfour
-/jknappen/ec/ecbi1200.600pk> </usr/local/google/home/andrenribeiro/.texlive2026
-/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1200.600pk> </usr/local/google/home/
-andrenribeiro/.texlive2026/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk
+/jknappen/ec/ecti1095.600pk> </usr/local/google/home/andrenribeiro/.texlive2026
+/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1095.600pk> </usr/local/google/home/
+andrenribeiro/.texlive2026/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbi1200.600pk
 > </usr/local/google/home/andrenribeiro/.texlive2026/texmf-var/fonts/pk/ljfour/
-jknappen/ec/ecrm0800.600pk> </usr/local/google/home/andrenribeiro/.texlive2026/
-texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1095.600pk> </usr/local/google/home/a
-ndrenribeiro/.texlive2026/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1440.600pk>
+jknappen/ec/ecbx1200.600pk> </usr/local/google/home/andrenribeiro/.texlive2026/
+texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk> </usr/local/google/home/a
+ndrenribeiro/.texlive2026/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0800.600pk>
  </usr/local/google/home/andrenribeiro/.texlive2026/texmf-var/fonts/pk/ljfour/j
-knappen/ec/ecrm1200.600pk> </usr/local/google/home/andrenribeiro/.texlive2026/t
-exmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1728.600pk></usr/share/texlive/texmf-d
-ist/fonts/type1/public/amsfonts/cm/cmmi10.pfb>
-Output written on report.pdf (2 pages, 67596 bytes).
+knappen/ec/ecrm1095.600pk> </usr/local/google/home/andrenribeiro/.texlive2026/t
+exmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1440.600pk> </usr/local/google/home/an
+drenribeiro/.texlive2026/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1200.600pk> 
+</usr/local/google/home/andrenribeiro/.texlive2026/texmf-var/fonts/pk/ljfour/jk
+nappen/ec/ecrm1728.600pk></usr/share/texlive/texmf-dist/fonts/type1/public/amsf
+onts/cm/cmmi10.pfb>
+Output written on report.pdf (3 pages, 87535 bytes).
 PDF statistics:
- 261 PDF objects out of 1000 (max. 8388607)
- 79 compressed objects within 1 object stream
- 10 named destinations out of 1000 (max. 500000)
+ 329 PDF objects out of 1000 (max. 8388607)
+ 91 compressed objects within 1 object stream
+ 11 named destinations out of 1000 (max. 500000)
  57 words of extra memory for PDF output out of 10000 (max. 10000000)
 
