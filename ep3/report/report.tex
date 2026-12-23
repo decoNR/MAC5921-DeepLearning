@@ -68,6 +68,38 @@ intuição mencionada no resultado do EP1, esse tipo de rede explora a natureza
 sequencial dos dados. Isso é feito por meio da utilização de estados ocultos de
 predições anteriores na predição atual.
 
+Alguns pontos interessantes aprendidos:
+\begin{itemize}
+  \item Considerando MLPs, aumentar a janela $k$ de tokens utilizados para
+  prever o próximo token não ajudou indefinidamente, dado que isso significou um
+  consumo de parâmetros maior na primeira camada. O que poderia ser uma vantagem
+  representou um tradeoff que nem sempre foi benéfico. As RNNs, por outro lado,
+  utilizam o compartilhamento de pesos e estado oculto para lidar
+  com contextos maiores em vez de ``gastar'' mais parâmetros na entrada.
+  \item Embora o número de operações por caractere previsto seja da mesma ordem
+  de grandeza entre RNNs e MLPs com número comparável de parâmetros, as RNNs
+  tendem a ser mais lentas no treinamento devido à dependência sequencial entre
+  os passos, o que impede a paralelização ao longo da sequência na GPU.
+  \item Foi interessante entender que, intuitivamente, as RNNs de modo geral
+  utilizam estados ocultos passados na previsão atual e que as evoluções das
+  RNNs (como GRU e LSTM) adicionam parâmetros para aprender o
+  quanto manter ou esquecer da memória acumulada e o quanto incorporar da
+  entrada atual a cada passo. Quando fiz o EP, assisti ao vídeo
+  \url{https://www.youtube.com/watch?v=YCzL96nL7j0}, que achei muito bom.
+  \item Nesse EP ficou clara a importância e a dificuldade em fazer comparações
+  justas (o que foi explicado no relatório). Isso me pareceu uma das grandes
+  questões em estudos científicos da área, que querem mostrar melhorias mas nem
+  sempre a comparação é obviamente justa. Foi interessante entender esse
+  processo e que sempre haverá decisões envolvidas.
+  \item Nesse EP, estudando mais sobre RNNs e revendo o conteúdo, foi muito
+  interessante entender como os problemas de \textit{vanishing gradient} e
+  \textit{exploding gradient} guiaram a evolução dessas arquiteturas: os
+  \textit{gates} de LSTMs e GRUs atacam principalmente o \textit{vanishing
+  gradient}, enquanto o \textit{exploding gradient} costuma ser controlado na
+  prática com técnicas como o \textit{gradient clipping} (que foi utilizado
+  nesse ep).
+\end{itemize}
+
 
 \section{Tópico Extra: Reinforcement Learning}
 Nesta seção, abordarei o que aprendi sobre Aprendizado por Reforço
