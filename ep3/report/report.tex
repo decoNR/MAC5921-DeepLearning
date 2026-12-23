@@ -32,6 +32,34 @@ obtendo um resultado melhor para a CNN, como esperado. A principal intuição
 sugere que a CNN leva em consideração a adjacência entre os pixels, uma
 característica fundamental dos dados (imagens).
 
+Alguns pontos interessantes aprendidos:
+\begin{itemize}
+  \item Apesar de ser um pensamento simples e talvez óbvio, achei interessante
+  que esse experimento deixa explícito que o mesmo número de parâmetros não
+  corresponde à mesma capacidade de representar e aprender a função alvo do
+  problema que queremos modelar. Apesar do número de parâmetros comparável, a
+  função aprendida pela CNN é mais próxima da função real que queremos estimar.
+  Fica claro que características da arquitetura influenciam
+  diretamente no grupo de funções que a rede consegue aproximar e generalizar
+  bem.
+  \item Por mais que a modelagem da CNN seja pensada para lidar com translações,
+  percebe-se que a arquitetura por si só não
+  garante invariância à translação. Sem um treinamento que inclua exemplos
+  transladados, o resultado degrada significativamente para esses casos.
+  \item A CNN, apesar de conter um número comparável de parâmetros, apresenta
+  uma diferença em relação ao número de operações: enquanto no MLP um parâmetro
+  é multiplicado apenas uma vez por input (apenas um dos valores do vetor), na
+  CNN um mesmo parâmetro é multiplicado por todos os pixels em que aquela parte
+  do filtro convolucional passa. Dito isso, a CNN faz mais multiplicações para
+  um mesmo número de parâmetros.
+  \item Repetindo o que foi colocado no relatório do EP1, pela
+  primeira vez entendi o motivo das métricas (acurácia e loss) terem valores
+  melhores na primeira validação do que nos dados de treino. Isso ocorre pois a
+  medição para validação acontece com os pesos da rede no final da época,
+  enquanto a métrica para os dados de treinamento é uma média de todos os
+  resultados ao longo da época considerando os pesos atuais de cada batch.
+\end{itemize}
+
 \subsection{EP2 — MLPs vs. RNNs utilizando o dataset \textit{Tiny Shakespeare}}
 No EP2, foi feita uma comparação controlada entre diferentes MLPs (cada uma com
 um tamanho fixo de janela de entrada $k$) e RNNs para a predição do próximo
