@@ -160,6 +160,24 @@ gera no espaço de estados.
 
 Aprendizados extras que achei interessantes:
 \begin{itemize}
+  \item Geração de texto em LLMs como um problema de RL: uma das aplicações mais
+  relevantes de RL atualmente está no pós-treino de modelos de linguagem (LLMs).
+  Os quatro conceitos apresentados acima se mapeiam diretamente para a geração
+  de texto: a \textit{política} é o próprio LLM, que a cada passo define uma
+  distribuição de probabilidade para o próximo \textit{token} (ação a partir de
+  um estado); o \textit{estado} é o contexto atual, formado pelo \textit{prompt}
+  inicial concatenado aos \textit{tokens} já gerados; a \textit{ação} é a
+  escolha do próximo \textit{token}, que é anexado à sequência e leva o modelo a
+  um novo estado até atingir um \textit{token} de parada; e a
+  \textit{recompensa} costuma ser atribuída ao final da resposta completa,
+  avaliando o quão boa ela foi em relação ao objetivo desejado (por exemplo,
+  acertar um problema de matemática, passar em testes de código ou ser bem
+  avaliada em qualidade e segurança). Essa formulação permite otimizar
+  propriedades globais da resposta inteira, e não apenas prever o próximo
+  \textit{token} isoladamente. O pós-treino tem como um de seus principais
+  objetivos calibrar o modelo para tarefas ou comportamentos específicos,
+  incluindo segurança, prevenção de abusos e tom de conversa.
+
   \item GRPO (\textit{Group Relative Policy Optimization}): o DeepSeek teve uma
   grande repercussão na época em que foi lançado por alcançar resultados
   comparáveis aos melhores modelos existentes, ser \textit{open source} e
