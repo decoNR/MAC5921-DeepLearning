@@ -155,8 +155,49 @@ Abaixo, estão quatro dos principais conceitos fundamentais de RL:
 
 Nesse contexto, o problema consiste em encontrar uma política ótima, ou seja,
 aquela que maximiza a recompensa acumulada esperada. Esta é atualizada
-(aprendizado) com base nas recompensas atribuídas às ações que a poítica atual
+(aprendizado) com base nas recompensas atribuídas às ações que a política atual
 gera no espaço de estados.
+
+Aprendizados extras que achei interessantes:
+\begin{itemize}
+  \item GRPO (\textit{Group Relative Policy Optimization}): o DeepSeek teve uma
+  grande repercussão na época em que foi lançado por alcançar resultados
+  comparáveis aos melhores modelos existentes, ser \textit{open source} e
+  apresentar um custo de treinamento bem menor (graças a um conjunto de
+  otimizações de arquitetura e treinamento). Na etapa de pós-treino com RL, um
+  destaque que achei muito interessante e inicialmente vi por
+  \href{https://www.youtube.com/watch?v=wXEvvg4YJ9I&t=1304s}{este vídeo} foi a
+  invenção e o uso do GRPO.
+
+  Para entender a ideia do GRPO, vale notar que, em métodos tradicionais de RL
+  usados em modelos de linguagem, saber apenas a recompensa de uma resposta não
+  costuma bastar: o treinamento funciona melhor quando sabemos se aquela
+  resposta foi \textit{melhor ou pior do que o esperado} para aquela pergunta.
+  Normalmente, para estimar essa ``nota esperada'' de referência, é preciso
+  treinar uma segunda rede neural (frequentemente do mesmo tamanho do modelo
+  principal), o que encarece muito o uso de memória e computação.
+
+  A sacada do GRPO é eliminar essa segunda rede usando o próprio grupo de
+  respostas como referência. Para um mesmo \textit{prompt} (estado inicial), o
+  modelo gera um grupo de $G$ respostas candidatas, e cada uma recebe sua
+  recompensa $r_i$. Em seguida, o quão boa cada resposta foi em relação às
+  outras do mesmo grupo é
+  calculado comparando $r_i$ com a média e o desvio padrão do grupo:
+  \[
+    A_i = \frac{r_i - \mathrm{mean}(r_1, \dots, r_G)}{\mathrm{std}(r_1, \dots, r_G)}.
+  \]
+  Assim, respostas acima da média do grupo recebem um valor positivo (são
+  reforçadas) e respostas abaixo da média recebem um valor negativo (são
+  penalizadas). Com isso, o modelo recebe um sinal claro e estável para
+  diferenciar respostas boas de ruins naquela mesma tarefa, reduzindo
+  bastante o custo de memória e computação do pós-treino.
+
+  \item 
+
+  \item 
+\end{itemize}
+
+Relação com o conteúdo de sala de aula:
 
 \end{document}
 
