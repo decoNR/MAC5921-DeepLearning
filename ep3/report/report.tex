@@ -158,101 +158,103 @@ aquela que maximiza a recompensa acumulada esperada. Esta é atualizada
 (aprendizado) com base nas recompensas atribuídas às ações que a política atual
 gera no espaço de estados.
 
-Aprendizados extras que achei interessantes:
-\begin{itemize}
-  \item \textbf{Como RL se relaciona e é utilizada no contexto de LLMs:} após o
-  treinamento base (em que o LLM aprende a prever o próximo \textit{token} em
-  grandes volumes de texto, de forma análoga à tarefa do EP2), aplica-se uma
-  etapa de pós-treino para calibrar o modelo a tarefas e comportamentos
-  específicos, como seguir instruções, manter segurança, prevenir abusos e
-  ajustar o tom de conversa. Isso não é atingido no treinamento base porque,
-  nessa fase, o modelo aprende apenas a continuar textos estatisticamente com
-  base nos padrões presentes nos dados, sem distinguir o que constitui uma
-  resposta útil, segura ou adequada para um usuário.
+Itens que julguei interessante sobre RL associado a modelos textuais:
 
-  Os quatro conceitos fundamentais de RL se mapeiam diretamente para a geração
-  de texto nessa etapa: o \textbf{estado} é o contexto atual, formado pelo
-  \textit{prompt} inicial concatenado aos \textit{tokens} já gerados; a
-  \textbf{ação} é a escolha do próximo \textit{token}, que é anexado à sequência
-  e leva o modelo a um novo estado até atingir um \textit{token} de parada; a
-  \textbf{política} é o próprio LLM, que a cada passo define uma distribuição de
-  probabilidade sobre o vocabulário para escolher a próxima ação; e a
-  \textbf{recompensa} costuma ser atribuída apenas ao final da resposta
-  completa, avaliando o quão boa ela foi em relação ao objetivo desejado (por
-  exemplo, acertar um problema de matemática, passar em testes de código ou ser
-  bem avaliada em qualidade e segurança). Essa formulação permite otimizar
-  propriedades globais da resposta inteira, e não apenas prever o próximo
-  \textit{token} isoladamente.
+Para conectar essa tema ao conteúdo da disciplina, vale retomar o que
+estudamos sobre arquiteturas usadas em modelos de linguagem (como RNNs e
+Transformers), sua aplicação em LLMs (\textit{Large Language Models}), genericamente a tarefa
+de predição do próximo \textit{token}. Mencionarei um pouco sobre como RL é 
+utilizado como uma continuação e um aprofundamento desse conteúdo, focando
+em como RL é utilizado na etapa de pós-treino de LLMs. Após o treinamento base,
+em que o modelo aprende a prever o próximo \textit{token} em grandes volumes de
+texto, o LLM ainda não sabe agir como um assistente confiável: nessa fase, ele
+aprende apenas a continuar textos estatisticamente com base nos padrões
+presentes nos dados, sem distinguir o que constitui uma resposta útil, segura ou
+adequada para um usuário. Por isso, aplica-se o pós-treino para calibrar o
+modelo a tarefas e comportamentos específicos, como seguir instruções, manter
+segurança, prevenir abusos e ajustar o tom de conversa.
 
-  \item \textbf{O que era feito antes e o que o RL trouxe de melhor:} antes da
-  adoção de RL no pós-treino, o ajuste de LLMs se apoiava principalmente no SFT
-  (\textit{Supervised Fine-Tuning}), treinando o modelo com
-  \textit{cross-entropy} para imitar exemplos prontos de boas respostas
-  \textit{token} a \textit{token}. Embora o SFT continue sendo usado como etapa
-  inicial para ensinar o formato de diálogo e a seguir instruções, sozinho ele
-  possui limites claros: o modelo só aprende a copiar exemplos positivos, sem
-  comparar respostas boas e ruins geradas por ele mesmo, o que o impede de
-  receber um sinal explícito sobre quais erros evitar e limita seu desempenho à
-  qualidade das demonstrações humanas. Além disso, a \textit{cross-entropy}
-  penaliza erros em diferentes \textit{tokens} de forma semelhante, mesmo
-  quando um único detalhe muda tudo (por exemplo, errar um dígito na resposta
-  final de uma conta tem peso parecido ao de trocar uma palavra por um sinônimo
-  inofensivo).
+Nesse contexto, é possível mapear diretamente os quatro
+conceitos fundamentais apresentados acima para a geração de texto. O
+\textbf{estado} é o contexto atual, formado pelo \textit{prompt} inicial
+concatenado aos \textit{tokens} já gerados, e a \textbf{ação} é a escolha do
+próximo \textit{token}, que é anexado à sequência e leva o modelo a um novo
+estado até atingir um \textit{token} de parada. A \textbf{política} é o próprio
+LLM, que a cada passo define uma distribuição de probabilidade sobre o
+vocabulário para escolher a próxima ação. Já a \textbf{recompensa} costuma ser
+atribuída apenas ao final da resposta completa, avaliando o quão bem ela atende
+ao objetivo desejado. Com essa formulação, torna-se possível otimizar
+propriedades globais da resposta inteira, e não apenas prever o próximo
+\textit{token} isoladamente.
 
-  O RL complementa o SFT ao otimizar uma recompensa atribuída à resposta
-  completa. Em tarefas objetivas (como matemática ou código), essa nota pode vir
-  de um verificador automático; já em tarefas subjetivas (como clareza,
-  utilidade ou segurança), usa-se o RLHF (\textit{Reinforcement Learning from
-  Human Feedback}). Nele, humanos comparam pares de respostas para o mesmo
-  \textit{prompt} (o que é mais consistente do que dar notas absolutas) e essas
-  preferências treinam uma rede separada capaz de atribuir uma nota a qualquer
-  resposta gerada.
+A importância dessa otimização global fica mais clara quando a contrastamos com
+a abordagem tradicional de pós-treino, o SFT (\textit{Supervised Fine-Tuning}),
+em que o modelo é treinado com \textit{cross-entropy} para imitar exemplos
+prontos de boas respostas \textit{token} a \textit{token}. Embora o SFT continue
+sendo usado como etapa inicial para ensinar o formato de diálogo e a seguir
+instruções, sozinho ele possui limites: o modelo só aprende a copiar
+exemplos positivos. Sem comparar respostas boas e ruins geradas por ele mesmo,
+não recebe um sinal explícito sobre quais erros evitar e fica limitado à
+qualidade das demonstrações humanas. Além disso, a \textit{cross-entropy}
+penaliza erros em diferentes \textit{tokens} de forma semelhante, mesmo quando
+um único detalhe muda tudo (por exemplo, errar um dígito na resposta final de
+uma conta tem peso parecido ao de trocar uma palavra por um sinônimo
+inofensivo).
 
-  Com a recompensa definida, um algoritmo como o PPO (\textit{Proximal Policy
-  Optimization}) atualiza o LLM para favorecer respostas com notas maiores. Para
-  manter o treino estável, o PPO combina três ideias principais: (1) limita o
-  tamanho de cada atualização da política (via \textit{clipping}), evitando
-  passos bruscos que degradam a geração de texto; (2) aplica uma penalidade
-  baseada na divergência KL, que mede o quanto a distribuição de saída do
-  modelo se afastou de um modelo de referência congelado (em geral, o modelo
-  obtido após o SFT), evitando que o LLM perca seu conhecimento base ou explore
-  atalhos que enganam a rede avaliadora sem gerar respostas boas; e (3) usa uma
-  rede auxiliar para estimar o retorno esperado a partir de cada estado parcial
-  da geração. Como \textit{prompts} fáceis e difíceis têm escalas de nota
-  diferentes, saber apenas a recompensa absoluta gera alta variância; com essa
-  rede auxiliar, o modelo é atualizado conforme a resposta foi melhor ou pior do
-  que o esperado (a \textbf{vantagem}). O grande gargalo prático do PPO, porém,
-  é que essa rede auxiliar costuma ter o mesmo porte do próprio LLM, encarecendo
-  bastante o uso de memória e computação.
+O RL complementa justamente essa lacuna do SFT ao otimizar uma recompensa
+atribuída à resposta completa. Em tarefas objetivas, como matemática ou código,
+essa nota pode vir de um verificador automático; já em tarefas subjetivas, como
+clareza, utilidade ou segurança, usa-se o RLHF (\textit{Reinforcement Learning
+from Human Feedback}). Nele, humanos comparam pares de respostas para o mesmo
+\textit{prompt}, o que é mais consistente do que dar notas absolutas. Como
+humanos não conseguem avaliar milhões de respostas durante o treinamento, essas
+preferências são usadas para treinar uma rede avaliadora separada, capaz de
+atribuir uma nota a qualquer resposta gerada.
 
-  \item \textbf{GRPO (\textit{Group Relative Policy Optimization}):} essa
-  limitação prática do PPO (precisar treinar e manter em memória uma segunda
-  rede do tamanho do LLM para estimar a vantagem) motivou o GRPO, proposto
-  originalmente no DeepSeekMath e popularizado pelo DeepSeek-R1 (modelo
-  \textit{open source} que alcançou resultados competitivos com custo de
-  treinamento bem menor; conheci a técnica inicialmente por
-  \href{https://www.youtube.com/watch?v=wXEvvg4YJ9I&t=1304s}{este vídeo}).
+Com a recompensa definida, um algoritmo como o PPO (\textit{Proximal Policy
+Optimization}) atualiza o LLM para favorecer respostas com notas maiores. No
+pós-treino de LLMs, o PPO mantém o treino estável combinando três ideias
+principais. Primeiro, ele limita o tamanho de cada atualização da política via
+\textit{clipping}, impedindo que a probabilidade dos \textit{tokens} mude
+drasticamente de uma iteração para outra e evitando passos bruscos que degradam
+a geração de texto. Em segundo lugar, aplica uma penalidade baseada na
+divergência KL, conceito também visto na disciplina em VAEs, que mede o quanto a
+distribuição de saída do modelo se afastou do próprio modelo antes desse processo.
+Isso evita que o LLM perca seu
+conhecimento base ou explore atalhos que enganam a rede avaliadora sem gerar
+respostas boas. Por fim, usa uma rede auxiliar para estimar o retorno esperado
+para aquele \textit{prompt} a partir de cada estado parcial da geração. Como
+\textit{prompts} fáceis e difíceis têm escalas de nota diferentes, usar apenas a
+recompensa absoluta gera sinais ruidosos, com alta variância, que dificultam o
+aprendizado; com essa rede auxiliar, o modelo é atualizado conforme a resposta
+foi melhor ou pior do que o esperado. O grande gargalo
+prático do PPO, porém, é que essa rede auxiliar costuma ter o mesmo porte do
+próprio LLM, encarecendo bastante o uso de memória e computação.
 
-  A sacada do GRPO é eliminar completamente essa rede auxiliar, usando o próprio
-  grupo de respostas geradas como referência. Para um mesmo \textit{prompt}
-  (estado inicial), o modelo gera um grupo de $G$ respostas candidatas, e cada
-  uma recebe sua recompensa $r_i$. Em seguida, a vantagem relativa $A_i$ de cada
-  resposta em relação às outras do mesmo grupo é calculada normalizando $r_i$
-  pela média e pelo desvio padrão do grupo:
-  \[
-    A_i = \frac{r_i - \mathrm{mean}(r_1, \dots, r_G)}{\mathrm{std}(r_1, \dots, r_G)}.
-  \]
-  Assim, respostas acima da média do grupo recebem $A_i > 0$ (são reforçadas) e
-  respostas abaixo da média recebem $A_i < 0$ (são penalizadas); na prática,
-  soma-se um $\varepsilon$ pequeno no denominador para evitar divisão por zero
-  quando todas as respostas do grupo obtêm a mesma nota (caso em que $A_i = 0$).
-  Essa vantagem $A_i$ é então aplicada aos \textit{tokens} da respectiva resposta
-  dentro de uma atualização com \textit{clipping} e penalidade KL no estilo do
-  PPO, preservando a estabilidade do treino enquanto reduz significativamente o
-  custo de memória e computação do pós-treino.
-\end{itemize}
-
-Relação com o conteúdo de sala de aula:
+A tentativa de criar uma solução para esse gargalo do PPO que motivou o GRPO (\textit{Group Relative
+Policy Optimization}), proposto pelos pesquisadores do DeepSeek, um modelo de
+pesos abertos (\textit{open-weights}) que
+alcançou resultados competitivos com custo de treinamento bem menor. Conheci essa
+técnica inicialmente por
+\href{https://www.youtube.com/watch?v=wXEvvg4YJ9I&t=1304s}{este vídeo}, que
+recomendo. A
+sacada do GRPO é eliminar completamente essa rede auxiliar, usando o próprio
+grupo de respostas geradas como referência. Para um mesmo \textit{prompt}
+(estado inicial), o modelo gera um grupo de $G$ respostas candidatas, e cada uma
+recebe sua recompensa $r_i$. Em seguida, a vantagem relativa $A_i$ de cada
+resposta em relação às outras do mesmo grupo é calculada normalizando $r_i$ pela
+média e pelo desvio padrão do grupo:
+\[
+  A_i = \frac{r_i - \mathrm{mean}(r_1, \dots, r_G)}{\mathrm{std}(r_1, \dots, r_G)}.
+\]
+Assim, respostas acima da média do grupo recebem $A_i > 0$ e são reforçadas,
+enquanto respostas abaixo da média recebem $A_i < 0$ e são penalizadas. Na
+prática, soma-se um $\varepsilon$ pequeno no denominador para evitar divisão por
+zero quando todas as respostas do grupo obtêm a mesma nota, resultando em
+$A_i = 0$. Essa vantagem $A_i$ é então aplicada a todos os \textit{tokens} da
+respectiva resposta dentro de uma atualização com \textit{clipping} e penalidade
+KL no estilo do PPO, preservando a estabilidade do treino enquanto reduz
+significativamente o custo de memória e computação do pós-treino.
 
 \end{document}
 
