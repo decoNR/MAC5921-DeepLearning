@@ -49,7 +49,7 @@ Alguns pontos interessantes aprendidos:
   significativamente para esses casos.
 
   \item A CNN, apesar de conter um número comparável de parâmetros, apresenta
-  uma diferença em relação ao número de operações: enquanto no MLP um parâmetro
+  uma diferença em relação ao número de operações: enquanto na MLP um parâmetro
   é multiplicado apenas uma vez por \textit{input} (apenas um dos valores do
   vetor), na CNN um mesmo parâmetro é multiplicado por todos os pixels em que
   aquela parte do filtro convolucional passa. Dito isso, a CNN faz mais
@@ -68,15 +68,15 @@ Alguns pontos interessantes aprendidos:
 
 No EP2, foi feita uma comparação controlada entre diferentes MLPs (cada uma com
 um tamanho fixo de janela de entrada $k$) e RNNs para a predição do próximo
-token em textos. As RNNs tiveram um resultado melhor e, em concordância com a
+\textit{token} em textos. As RNNs tiveram um resultado melhor e, em concordância com a
 intuição mencionada no resultado do EP1, esse tipo de rede explora a natureza
 sequencial dos dados. Isso é feito por meio da utilização de estados ocultos de
 predições anteriores na predição atual.
 
 Alguns pontos interessantes aprendidos:
 \begin{itemize}
-  \item Considerando MLPs, aumentar a janela $k$ de tokens utilizados para
-  prever o próximo token não ajudou indefinidamente, dado que isso significou um
+  \item Considerando MLPs, aumentar a janela $k$ de \textit{tokens} utilizados para
+  prever o próximo \textit{token} não ajudou indefinidamente, dado que isso significou um
   consumo de parâmetros maior na primeira camada. O que poderia ser uma vantagem
   representou um \textit{trade-off} que nem sempre foi benéfico. As RNNs, por
   outro lado, utilizam o compartilhamento de pesos e estado oculto para lidar
@@ -88,7 +88,7 @@ Alguns pontos interessantes aprendidos:
   os passos, o que impede a paralelização ao longo da sequência na GPU.
 
   \item Foi interessante entender que, intuitivamente, as RNNs de modo geral
-  utilizam estados ocultos passados na previsão atual e que as evoluções das
+  utilizam estados ocultos do passado na previsão atual e que as evoluções das
   RNNs (como GRU e LSTM) adicionam parâmetros para aprender o quanto manter ou
   esquecer da memória acumulada e o quanto incorporar da entrada atual a cada
   passo. Quando fiz o EP, assisti ao vídeo
@@ -96,11 +96,11 @@ Alguns pontos interessantes aprendidos:
 
   \item Nesse EP ficou clara a importância e a dificuldade em fazer comparações
   justas (o que foi explicado no relatório). Isso me pareceu uma das grandes
-  questões em estudos científicos da área, que querem mostrar melhorias mas nem
+  questões em estudos científicos da área, que querem mostrar melhorias, mas nem
   sempre a comparação é obviamente justa. Foi interessante entender esse
-  processo e que sempre haverá decisões envolvidas.
+  processo e que na maioria dos casos haverá \textit{trade-offs} envolvidos.
 
-  \item Nesse EP, estudando mais sobre RNNs e revendo o conteúdo, foi muito
+  \item Nesse EP, estudando mais sobre RNNs e revendo o conteúdo, foi
   interessante entender como os problemas de \textit{vanishing gradient} e
   \textit{exploding gradient} guiaram a evolução dessas arquiteturas: os
   \textit{gates} de LSTMs e GRUs atacam principalmente o \textit{vanishing
@@ -111,8 +111,8 @@ Alguns pontos interessantes aprendidos:
 
 \section{Tópico Extra: Reinforcement Learning}
 
-Nesta seção, abordarei o que aprendi sobre Aprendizado por Reforço
-(\textit{Reinforcement Learning} -- RL) fora da aula, um tópico que me chamou a
+Nesta seção, abordarei alguns tópicos que aprendi sobre Aprendizado por Reforço
+(\textit{Reinforcement Learning}, RL) fora da aula, um tema que me chamou a
 atenção e que, apesar de mencionado durante a disciplina, não foi amplamente
 discutido.
 
@@ -120,7 +120,7 @@ discutido.
 
 Consumi alguns conteúdos extras na área de RL principalmente porque:
 \begin{itemize}
-  \item Já havia estudado na matéria de graduação ``Inteligência Artificial'' e
+  \item Já havia estudado esse tema na matéria de graduação ``Inteligência Artificial'' e
   achei interessante.
 
   \item É uma técnica amplamente utilizada, sendo mencionada em muitos dos
@@ -134,11 +134,11 @@ Consumi alguns conteúdos extras na área de RL principalmente porque:
 \end{itemize}
 
 \subsection{Estudos}
-Abaixo, estão quatro dos principais conceitos fundamentais de RL:
+Abaixo estão quatro dos principais conceitos fundamentais de RL:
 \begin{itemize}
   \item Estado: define tudo necessário para caracterizar um ponto no universo de
   possibilidades do domínio do problema a ser resolvido (e.g., a posição de
-  todas as peças em uma partida de xadrez). Certamente as variáveis que compõem
+  todas as peças em uma partida de xadrez + jogador atual). Certamente as variáveis que compõem
   um estado dependem de como a modelagem do problema é feita.
 
   \item Ação: uma decisão ou movimento possível em um determinado estado, que
@@ -154,25 +154,26 @@ Abaixo, estão quatro dos principais conceitos fundamentais de RL:
 \end{itemize}
 
 Nesse contexto, o problema consiste em encontrar uma política ótima, ou seja,
-aquela que maximiza a recompensa acumulada esperada. Esta é atualizada
+aquela que maximiza a recompensa acumulada esperada. A política é atualizada
 (aprendizado) com base nas recompensas atribuídas às ações que a política atual
 gera no espaço de estados.
 
-Itens que julguei interessante sobre RL associado a modelos textuais:
+A seguir, apresento alguns pontos que julguei interessantes sobre RL associado a
+modelos textuais.
 
-Para conectar essa tema ao conteúdo da disciplina, vale retomar o que
-estudamos sobre arquiteturas usadas em modelos de linguagem (como RNNs e
-Transformers), sua aplicação em LLMs (\textit{Large Language Models}), genericamente a tarefa
-de predição do próximo \textit{token}. Mencionarei um pouco sobre como RL é 
-utilizado como uma continuação e um aprofundamento desse conteúdo, focando
-em como RL é utilizado na etapa de pós-treino de LLMs. Após o treinamento base,
-em que o modelo aprende a prever o próximo \textit{token} em grandes volumes de
-texto, o LLM ainda não sabe agir como um assistente confiável: nessa fase, ele
-aprende apenas a continuar textos estatisticamente com base nos padrões
-presentes nos dados, sem distinguir o que constitui uma resposta útil, segura ou
-adequada para um usuário. Por isso, aplica-se o pós-treino para calibrar o
-modelo a tarefas e comportamentos específicos, como seguir instruções, manter
-segurança, prevenir abusos e ajustar o tom de conversa.
+Para conectar esse tema ao conteúdo da disciplina, vale retomar o que estudamos
+sobre arquiteturas usadas em modelos de linguagem (como RNNs e Transformers),
+sua aplicação em LLMs (\textit{Large Language Models}) e, genericamente, a
+tarefa de predição do próximo \textit{token}. Como continuação e aprofundamento
+desse conteúdo, focarei em como RL é utilizado na etapa de pós-treino de LLMs.
+Após o treinamento base, em que o modelo aprende a prever o próximo
+\textit{token} em grandes volumes de texto, o LLM ainda não sabe agir como um
+assistente confiável: nessa fase, ele aprende apenas a continuar textos
+estatisticamente com base nos padrões presentes nos dados, sem distinguir o que
+constitui uma resposta útil, segura ou adequada para um usuário. Por isso,
+aplica-se o pós-treino para calibrar o modelo a tarefas e comportamentos
+específicos, como seguir instruções, manter segurança, prevenir abusos e ajustar
+o tom de conversa.
 
 Nesse contexto, é possível mapear diretamente os quatro
 conceitos fundamentais apresentados acima para a geração de texto. O
@@ -231,19 +232,18 @@ foi melhor ou pior do que o esperado. O grande gargalo
 prático do PPO, porém, é que essa rede auxiliar costuma ter o mesmo porte do
 próprio LLM, encarecendo bastante o uso de memória e computação.
 
-A tentativa de criar uma solução para esse gargalo do PPO que motivou o GRPO (\textit{Group Relative
-Policy Optimization}), proposto pelos pesquisadores do DeepSeek, um modelo de
-pesos abertos (\textit{open-weights}) que
-alcançou resultados competitivos com custo de treinamento bem menor. Conheci essa
-técnica inicialmente por
+A tentativa de criar uma solução para esse gargalo do PPO motivou o GRPO
+(\textit{Group Relative Policy Optimization}), proposto pelos pesquisadores da
+DeepSeek para modelos de pesos abertos (\textit{open-weights}) que alcançaram
+resultados competitivos com custo de treinamento bem menor. Conheci essa técnica
+inicialmente por
 \href{https://www.youtube.com/watch?v=wXEvvg4YJ9I&t=1304s}{este vídeo}, que
-recomendo. A
-sacada do GRPO é eliminar completamente essa rede auxiliar, usando o próprio
-grupo de respostas geradas como referência. Para um mesmo \textit{prompt}
-(estado inicial), o modelo gera um grupo de $G$ respostas candidatas, e cada uma
-recebe sua recompensa $r_i$. Em seguida, a vantagem relativa $A_i$ de cada
-resposta em relação às outras do mesmo grupo é calculada normalizando $r_i$ pela
-média e pelo desvio padrão do grupo:
+achei interessante e didático. A sacada do GRPO é eliminar completamente essa rede auxiliar, usando
+o próprio grupo de respostas geradas como referência. Para um mesmo
+\textit{prompt} (estado inicial), o modelo gera um grupo de $G$ respostas
+candidatas, e cada uma recebe sua recompensa $r_i$. Em seguida, a vantagem
+relativa $A_i$ de cada resposta em relação às outras do mesmo grupo é calculada
+normalizando $r_i$ pela média e pelo desvio padrão do grupo:
 \[
   A_i = \frac{r_i - \mathrm{mean}(r_1, \dots, r_G)}{\mathrm{std}(r_1, \dots, r_G)}.
 \]
